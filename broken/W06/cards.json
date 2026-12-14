@@ -1,0 +1,5 @@
+[
+  { "id": "c1", "front": "What is V8?", "back": "Chrome's JavaScript engine", "dueAt": "2026-02-01T09:00:00Z" },
+  { "id": "c2", "front": "What does 409 mean?", "back": "Conflict", "dueAt": "2026-01-15T09:00:00Z" },
+  { "id": "c3", "front": "What is ACID?", "back": "Atomicity, Consistency, Isolation, Durability", "dueAt": "2026-03-10T09:00:00Z" }
+]

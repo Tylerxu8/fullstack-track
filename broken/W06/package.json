@@ -1,0 +1,7 @@
+{
+  "name": "broken-w06",
+  "private": true,
+  "type": "module",
+  "scripts": { "typecheck": "tsc -p ." },
+  "devDependencies": { "typescript": "^7.0.0", "@types/node": "^24.0.0" }
+}
