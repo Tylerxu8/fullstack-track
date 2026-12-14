@@ -1,0 +1,5 @@
+[
+  { "id": "1", "name": "Node basics", "cardCount": 25 },
+  { "id": "2", "name": "HTTP", "cardCount": 18 },
+  { "id": "3", "name": "Event loop", "cardCount": 12 }
+]
