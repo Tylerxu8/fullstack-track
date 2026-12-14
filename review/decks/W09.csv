@@ -1,0 +1,18 @@
+front,back
+MongoDB: what's a document and a collection?,"A BSON (JSON-like) record, and a group of documents (like a table without fixed columns)."
+Embed or reference in MongoDB?,"Embed what's read together, owned, and bounded; reference what's large, shared, or queried independently."
+What is NoSQL injection?,"Request JSON with operators (like {""$ne"": null}) passed into a filter. Validate types."
+Max MongoDB document size?,16 MB.
+Why are Redis counters safe across instances?,"Redis runs commands one at a time, so INCR is atomic."
+Why EXPIRE … NX in a rate limiter?,"Sets the TTL only on the first hit, so the window isn't extended."
+Cache-aside in one sentence?,"Read the cache; on a miss, compute from the source and store it with a TTL."
+Two ways to invalidate a cache?,TTL (bounded staleness) and delete-on-write (fresh if every write path does it).
+Strong vs. eventual consistency?,"Every read sees the latest write vs. copies converge eventually, reads may be stale."
+What is read-your-writes?,"A user always sees their own writes, even if others may see stale data."
+"CAP theorem, correctly?","During a network partition, choose consistency or availability."
+What does PACELC add?,"Else (no partition), choose latency or consistency."
+SSE vs. WebSockets?,SSE: one-way server-to-client over HTTP with auto-reconnect. WebSockets: full duplex.
+Status code of a successful WebSocket upgrade?,101 Switching Protocols.
+Why check Origin on a WebSocket upgrade?,WebSockets aren't covered by CORS; prevents cross-site WebSocket hijacking.
+Why heartbeats on WebSockets?,Detect and terminate silently dead connections.
+Why does an in-process event bus fail with several instances?,Each instance only reaches its own sockets. Use Redis pub/sub.

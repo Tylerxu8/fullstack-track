@@ -1,0 +1,16 @@
+front,back
+GraphQL in one sentence?,"One endpoint, a typed schema, and client-chosen fields."
+What does DataLoader fix?,GraphQL's N+1: batches loads requested in the same tick into one query.
+Why does GraphQL complicate monitoring?,Failures often return 200 with an errors array.
+REST or GraphQL for one simple web client?,REST: simpler and HTTP-cacheable.
+When does work belong in a background job?,"When it's slow, unreliable (retryable), scheduled, or bursty."
+What is at-least-once delivery?,"A job may run more than once, so handlers must be idempotent."
+How do you make a job handler idempotent?,"Use a unique key with INSERT … ON CONFLICT DO NOTHING, acting only if a row was inserted."
+What does SKIP LOCKED do?,"Skips rows locked by other transactions, so workers claim different jobs without blocking."
+"Cron ""0 3 * * *"" means?",03:00 every day.
+Why run workers in a separate process?,CPU-heavy jobs would block web requests; scale them independently.
+First fix when a system gets slow?,"Measure, then indexes and query fixes."
+Good shard key for studydeck?,"user_id: even spread, and nearly every query is per user."
+Logs vs. metrics vs. traces?,Events / numbers over time / one request's path across components.
+RED metrics?,"Rate, Errors, Duration."
+1 million requests a day is roughly how many per second?,"About 12 (86,400 seconds in a day)."

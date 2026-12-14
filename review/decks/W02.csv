@@ -1,0 +1,22 @@
+front,back
+What is Express middleware's signature?,"(req, res, next). It either responds or calls next()."
+In what order does Express middleware run?,Registration order.
+How do you write an Express error handler?,"A middleware with four parameters (err, req, res, next), registered after all routes."
+What does Express 5 do with a rejected promise from an async handler?,"Forwards it to the error handler, as if next(err) were called."
+PATCH vs. PUT?,PATCH changes only the fields sent. PUT replaces the whole resource.
+"What is mass assignment, and the defense?",Copying unexpected request fields (like userId) into stored data. Build output from known fields only.
+Bad input should produce which class of status code?,"4xx, never 5xx. A 500 from user input is a bug."
+Name the loop phases in order.,timers → pending callbacks → poll → check (setImmediate) → close callbacks.
+When do microtasks run?,"After every callback, drained completely: process.nextTick queue, then promises (in CommonJS)."
+"At the top level of an ES module, which runs first: a promise callback or nextTick?","The promise callback. In CommonJS, nextTick runs first."
+"Inside an I/O callback, which runs first: setImmediate or setTimeout(fn, 0)?",setImmediate (the check phase comes before the next timers phase).
+What does await pause?,Only the current async function. The event loop keeps serving other work.
+Which operations use libuv's thread pool?,"Most fs calls, dns.lookup, CPU-heavy crypto (scrypt, pbkdf2), and zlib. Default size: 4."
+"What happens if an EventEmitter emits ""error"" with no listener?","It throws, which usually crashes the process."
+Is emit() synchronous or asynchronous?,"Synchronous: listeners run immediately, in order."
+What does write() returning false mean?,"Backpressure: the buffer is full. Stop and wait for the ""drain"" event."
+Why pipeline() instead of .pipe()?,pipeline propagates errors and destroys all streams on failure; .pipe() does neither.
+Name the four stream types.,"Readable, Writable, Duplex, Transform."
+Can a single-threaded Node app have race conditions?,Yes. Any read-modify-write with an await in the middle can interleave with another request.
+Promise.all vs. Promise.allSettled?,all rejects on the first failure; allSettled waits for all and reports each result.
+execFile vs. exec?,execFile runs a program with an argument array and no shell (safe). exec runs a string in a shell (injection risk).

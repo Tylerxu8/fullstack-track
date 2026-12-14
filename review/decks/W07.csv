@@ -1,0 +1,22 @@
+front,back
+Why read all config in one module?,"Validate everything at startup and fail fast, before taking traffic."
+Why can hashed assets be cached for a year?,"Their file names change when content changes, so a URL's content never changes."
+Why must index.html be no-cache?,It points to the current asset hashes; a stale copy loads an old app after deploys.
+What does trust proxy do in Express?,Uses X-Forwarded-For/Proto from the proxy for req.ip and req.secure.
+Liveness vs. readiness?,"Liveness: is the process alive (no dependencies). Readiness: can it serve now (checks the DB, 503 if not)."
+Graceful shutdown order?,"Stop accepting, finish in-flight requests, close the DB pool, exit — with a forced deadline."
+Image vs. container?,An image is a read-only layered template; a container is a running instance of it.
+Why copy package.json before the source in a Dockerfile?,So the slow npm ci layer stays cached when only source changes.
+What does a multi-stage build achieve?,Build tools and devDependencies stay out of the final runtime image.
+Why USER node in the Dockerfile?,Least privilege: the app doesn't run as root.
+"Why exec-form CMD [""node"", …]?",Node runs as PID 1 and receives SIGTERM directly.
+Why must a container app listen on 0.0.0.0?,127.0.0.1 inside a container is its own loopback; published ports arrive on its network interface.
+"In Compose, how does the app reach Postgres?","By service name, e.g. db:5432."
+Why a volume for the database?,Container filesystems are ephemeral; volumes persist data.
+Region vs. availability zone?,A region is a geographic area; AZs are isolated data centers within it.
+IaaS vs. PaaS vs. FaaS?,VMs you manage / your app on their platform / functions run and scaled per request.
+What makes horizontal scaling possible?,Stateless app processes: sessions and data in shared stores.
+Shared responsibility model?,"The provider secures the platform; you secure your code, config, secrets, and access."
+CI vs. continuous deployment?,CI verifies every change automatically; continuous deployment ships every passing change.
+What turns CI into a gate?,Branch protection with required status checks.
+Why must migrations be backward-compatible?,"Rollbacks restore old code but not the old schema. Expand first, contract later."

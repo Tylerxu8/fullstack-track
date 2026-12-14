@@ -1,0 +1,23 @@
+front,back
+What three things make up Node.js?,"V8 (the JavaScript engine), libuv (event loop, async I/O, thread pool), and the core modules (fs, http, crypto, …)."
+Where do your own command-line arguments start in process.argv?,Index 2. Index 0 is the node binary and index 1 is the script path.
+"What does ""type"": ""module"" in package.json do?",Makes .js files in that package ES modules (import/export) instead of CommonJS.
+What does the semver range ^1.4.2 allow?,>=1.4.2 <2.0.0: minor and patch updates.
+What does the semver range ~1.4.2 allow?,>=1.4.2 <1.5.0: patch updates only.
+Commit package-lock.json or node_modules?,Commit package-lock.json. Never commit node_modules.
+What does a non-zero exit code mean?,The process failed. 0 means success.
+How do you get the current module's folder in an ES module?,import.meta.dirname (and import.meta.filename for the file).
+Why write to a temp file and then rename?,"rename is atomic, so the target file is never left half-written if the process crashes mid-write."
+Which fs API belongs in a server's request handlers?,"fs/promises (async). Sync calls only in scripts or at startup, because they block the event loop."
+What parts of a URL never reach the server?,The fragment (#…).
+Define a safe HTTP method.,"One with no side effects on the server (GET, HEAD)."
+Define an idempotent HTTP method.,"Repeating the request has the same effect as doing it once (GET, PUT, DELETE). POST is not."
+401 vs. 403?,"401: not authenticated (""who are you?""). 403: authenticated or identified, but not allowed."
+4xx vs. 5xx?,4xx: the client should fix its request. 5xx: the server failed.
+"What does ""HTTP is stateless"" mean?",Each request stands alone; the server remembers nothing between requests unless something like a cookie carries state.
+How many times may you call res.end() per request?,"Exactly once. Return after every response, or you get ERR_HTTP_HEADERS_SENT."
+Why use Buffer.byteLength for Content-Length?,"Content-Length counts bytes, and non-ASCII characters take more than one byte in UTF-8."
+What happens to an unhandled promise rejection in Node?,The process crashes (exits with an error).
+Operational vs. programmer errors?,"Operational: expected failures (bad input, file missing) to handle. Programmer: bugs, which get logged, answered with 500, and fixed."
+Why split createApp() from server.js?,Tests can create the app with a test store and no listening port; server.js only wires config and listens.
+Which signals should a server handle for graceful shutdown?,SIGINT (Ctrl+C) and SIGTERM (what hosts send).

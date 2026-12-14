@@ -1,0 +1,23 @@
+front,back
+Why not hash passwords with SHA-256?,"It's fast, so attackers can try billions of guesses per second. Use slow, memory-hard hashes (scrypt, Argon2id)."
+What does a salt prevent?,"Precomputed (rainbow) tables, and cracking every user with the same password at once."
+Why timingSafeEqual for hash comparison?,"Its time doesn't depend on where bytes differ, so it leaks nothing through timing."
+Why does login use a dummy hash for unknown emails?,"Equal work either way, so response time doesn't reveal which emails exist."
+How do you enforce unique emails safely?,A UNIQUE constraint; catch 23505. Don't check-then-insert (race).
+What does HttpOnly do on a cookie?,"JavaScript can't read it, which limits token theft through XSS."
+What does SameSite=Lax do?,"The cookie isn't sent on cross-site subrequests like POSTs, which blocks most CSRF."
+What does studydeck store in the sessions table?,"SHA-256 of the random token, not the token itself, plus user id and expiry."
+What is IDOR?,Insecure direct object reference: accessing another user's object by changing an id. Broken access control.
+How does studydeck prevent IDOR?,"Every query is scoped by owner in SQL (AND user_id = $n), returning 404 for others' data."
+#1 in the OWASP Top 10 (2025)?,Broken access control.
+What is XSS and the main defenses?,"Injected script running in your page. Escape output by default (React does), CSP, HttpOnly cookies."
+What is CSRF?,A malicious site making the victim's browser send an authenticated request to your site.
+Studydeck's CSRF layers?,"SameSite=Lax cookies, no state-changing GETs, JSON/CSV-only bodies (415), and an Origin allow-list (403)."
+Is CORS a protection for your API?,No. It's a browser-enforced relaxation of the same-origin policy for reads.
+"Which status for too many login attempts, and which header?","429 Too Many Requests, with Retry-After."
+Why unref() the rate limiter's sweep timer?,So the timer alone doesn't keep the process alive.
+What happens to a leaked secret?,Rotate it. Removing it from git history isn't enough.
+Spaced repetition in one sentence?,"Review each item at growing intervals, just before you'd forget it."
+"Studydeck's intervals for good, good, good from a new card?","1, 3, 8 days (ease 2.5)."
+"What does ""again"" do in studydeck's scheduler?","Resets repetitions, interval 0, due in 10 minutes, ease −0.2 (minimum 1.3)."
+Why grade cards with SELECT … FOR UPDATE?,Grading is read-modify-write; the row lock serializes concurrent grades of the same card.

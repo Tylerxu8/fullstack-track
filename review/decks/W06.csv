@@ -1,0 +1,21 @@
+front,back
+"What does ""types are erased"" mean?",Annotations are removed before running; nothing checks types at runtime.
+How does Node run .ts files?,It strips erasable type syntax and runs the JavaScript. No enums or parameter properties.
+unknown vs. any?,any disables checking. unknown allows nothing until you narrow it.
+What type should a request body be?,"unknown, narrowed by validation into a typed value."
+What makes a union discriminated?,Every variant shares a literal-typed property (like status) that narrows the union.
+What does noUncheckedIndexedAccess do?,arr[i] and record[key] include | undefined.
+How do you make a switch exhaustive?,"In default, assign the value to a variable of type never; a new unhandled case becomes a type error."
+What does pool.query<Deck>() guarantee?,Only that TypeScript treats rows as Deck[]. It's an unchecked assertion; tests verify shapes.
+How do you add req.user to Express's types?,Declaration merging: declare global { namespace Express { interface Request { user?: … } } }.
+Structural vs. nominal typing?,Structural: same shape = compatible (TypeScript). Nominal: compatible only if declared as that type.
+What fixes swapped same-typed ids?,"Branded types (e.g. string & { __brand: ""UserId"" }) or object parameters."
+Is TypeScript sound?,"No, deliberately. Holes: any, as, !, generic assertions, unchecked indexing, wrong @types."
+Static vs. dynamic typing?,Static: checked before running. Dynamic: checked as operations run.
+Why import type for shared server types in the client?,"It's erased, so no server code is bundled into the browser."
+What does Serialized<T> map Date to?,"string, because JSON has no dates."
+How do you open the Node inspector?,"node --inspect (or --inspect-brk to pause on the first line), then chrome://inspect."
+What is a logpoint?,A breakpoint that logs an expression without pausing or editing code.
+What does event-loop delay measure?,How long the loop was busy (how late timers fire). Healthy: single-digit ms.
+How do you profile CPU in Node?,"node --cpu-prof, then load the .cpuprofile in DevTools' Performance panel (flame chart)."
+How do you find a memory leak?,Compare heap snapshots before and after repeating an action; read the retainers chain of growing objects.

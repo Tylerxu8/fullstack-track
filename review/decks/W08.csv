@@ -1,0 +1,21 @@
+front,back
+Why p99 rather than average latency?,Averages hide the slow tail that real users hit.
+What is an N+1 query?,"One query for a list, then one per row. Fix with a single join or aggregate."
+What does FILTER (WHERE …) do in an aggregate?,"Counts or aggregates only rows matching the condition, in the same pass."
+Offset vs. keyset pagination?,"Offset skips rows (slow deep, shifts with inserts). Keyset filters after the last key (constant speed)."
+"Why (created_at, id) in a keyset?",Timestamps can tie; id is a unique tie-breaker so no row is skipped or repeated.
+What does a 304 save?,The response body bytes. Not the server's query work.
+Why not a huge DB pool?,"Connections cost DB memory and are capped; past core count, more queries just contend."
+Name the three Core Web Vitals.,"LCP (loading), INP (responsiveness), CLS (layout stability)."
+Where should you code-split?,"At routes, with React.lazy and Suspense."
+Unit vs. integration vs. E2E?,One function / several real parts (API + DB) / the whole app in a browser.
+Stub vs. fake vs. mock?,Canned answers / working simplified implementation / records calls for assertions.
+How do you control time in node:test?,"Inject now, or t.mock.timers.enable({ apis: [""Date"", …] }) and tick()."
+Why isn't 100% line coverage enough?,"Coverage shows what ran, not what was checked; branches and edge cases may be untested."
+How should E2E tests select elements?,"By role and label, like users and screen readers do."
+Main causes of flaky tests?,"Shared state, real time, races (fixed sleeps), external services."
+Coupling vs. cohesion?,Coupling: dependence between modules (keep low). Cohesion: relatedness within a module (keep high).
+Monolith or microservices for a small team?,A modular monolith. Microservices solve team-scale problems at high operational cost.
+Sections of an ADR?,"Context, decision, consequences, alternatives (plus date and status)."
+Twelve-factor: where does config live?,In environment variables.
+System design answer structure?,"Clarify, estimate, sketch, data model and API, go deep, trade-offs."

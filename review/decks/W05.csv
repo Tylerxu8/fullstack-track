@@ -1,0 +1,21 @@
+front,back
+React's core idea in one formula?,UI = f(state). You describe the UI; React updates the DOM to match.
+Why className in JSX?,class is a reserved word in JavaScript; JSX compiles to JS function calls.
+Are props mutable?,No. Props are read-only and flow down from the parent.
+What should a list key be?,A stable unique id from the data. Not the array index for dynamic lists.
+What's the {count && <X/>} pitfall?,"When count is 0, React renders a literal 0. Use count > 0 && …"
+What triggers a re-render?,"A state change in the component, a parent re-render, or a used context's value changing."
+When do you use the updater form setX(x => …)?,When the new value depends on the previous one.
+What is a controlled input?,value comes from state and onChange writes to state.
+useEffect with no dependency array runs when?,After every render.
+useEffect with [] runs when?,"Once after mount, with cleanup on unmount."
+What should an effect that fetches return?,A cleanup that aborts the request (AbortController) or ignores late results.
+What does the Vite /api proxy achieve?,"The browser sees one origin, so no CORS and cookies just work."
+Render phase vs. commit phase?,Render calls components (pure). Commit applies minimal DOM changes. Effects run after commit.
+What is state in a given render?,A snapshot: setters schedule a new render rather than changing the current value.
+What does StrictMode do to effects in development?,"Mounts, unmounts, and remounts them, to reveal missing cleanups."
+Why lift state up?,"To share it between siblings: put it in the nearest common parent, pass data down, events up."
+Why three states for the auth user?,"undefined = still checking, null = logged out, object = logged in. Prevents redirecting to login while checking."
+Is RequireAuth a security control?,"No, it's UX. The server's checks are the security."
+Which hooks read route params and navigate?,useParams and useNavigate (from react-router).
+Why must a window keydown listener be in an effect with cleanup?,Otherwise listeners pile up on every render and outlive the component.

@@ -1,0 +1,23 @@
+front,back
+What port does PostgreSQL listen on by default?,5432.
+"psql: list tables, describe a table, quit?","\dt, \d tablename, \q."
+How do you test for NULL in SQL?,"IS NULL / IS NOT NULL. ""= NULL"" is never true."
+Single vs. double quotes in SQL?,"Single quotes for string values; double quotes for identifiers (like ""createdAt"")."
+"Without ORDER BY, what order do rows come back in?",No guaranteed order.
+What does INSERT … RETURNING do?,Returns the inserted row's columns (like generated ids) in the same statement.
+INNER JOIN vs. LEFT JOIN?,"INNER keeps only matching rows. LEFT keeps every left row, NULL-filling the right side."
+"After a LEFT JOIN, count(*) or count(c.id)?",count(c.id). count(*) counts the NULL-filled row as 1.
+WHERE vs. HAVING?,WHERE filters rows before grouping; HAVING filters groups after.
+Name three ON DELETE behaviors for a foreign key.,"CASCADE, RESTRICT, SET NULL."
+What are the rules for migrations?,"Numbered, append-only, run once, in order, in a transaction, recorded in schema_migrations. Never edit an applied one."
+How do you model many-to-many?,A join table with two foreign keys and a composite primary key.
+Are foreign keys indexed automatically in Postgres?,No. Primary keys are; foreign keys aren't.
+"What does a composite index (a, b) support?","Queries filtering on a, or on a and b (left to right). Not b alone."
+What does ACID stand for?,"Atomicity, Consistency, Isolation, Durability."
+Postgres's default isolation level?,Read Committed.
+Why must SQL values go in $n parameters?,"Postgres parses the SQL before seeing values, so values can't change the query's structure: no injection."
+Why do count() results come back as strings from pg?,"count() is bigint, which can exceed JS number precision. Cast with ::int."
+"Postgres error codes 22P02, 23503, 23505?","Invalid input syntax (e.g. bad uuid), foreign key violation, unique violation."
+Where must every statement of a transaction run?,"On the same checked-out client (pool.connect()), released in finally."
+"Seq Scan with many ""rows removed by filter"" suggests what?",A missing index for a selective filter.
+Why does the test database name end in _test?,A guard refuses to run tests (which truncate tables) against any other database.
