@@ -54,8 +54,9 @@ effect, depend on its primitive fields (`deck.id` rather than `deck`), or stabil
 
 ## Lint it
 
-`eslint-plugin-react-hooks` (and oxlint's equivalent rules, which the Vite template enables) enforces
-both rules and checks dependency arrays. Treat its warnings as errors. It's almost always right, and
+`eslint-plugin-react-hooks` (and oxlint's equivalents, `react/rules-of-hooks` and
+`react/exhaustive-deps`) enforces both rules and checks dependency arrays. The Vite template's
+`.oxlintrc.json` turns on only `rules-of-hooks`, so add `"react/exhaustive-deps": "warn"` yourself. Treat its warnings as errors. It's almost always right, and
 when it isn't, the code usually needs restructuring rather than an exception.
 
 ## You might not need an effect
