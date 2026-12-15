@@ -60,7 +60,7 @@ rebuilt. Installs get faster without bloating the image. (With `USER node` befor
 
 ## Smaller images
 
-- **Slim bases:** `node:24-slim` (Debian minimal) is a good default. `node:24-alpine` is smaller but
+- **Slim bases:** `node:26-slim` (Debian minimal) is a good default. `node:26-alpine` is smaller but
   uses musl instead of glibc, which occasionally breaks native modules. Distroless images
   contain no shell or package manager at all: smallest, and hardest to debug.
 - **`.dockerignore`:** keeps `node_modules`, `.git`, and build outputs out of the build context.

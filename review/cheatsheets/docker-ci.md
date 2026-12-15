@@ -1,11 +1,11 @@
 # Cheatsheet: Docker, CI, and Deploy
 
 ```dockerfile
-FROM node:24-slim AS deps
+FROM node:26-slim AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
-FROM node:24-slim
+FROM node:26-slim
 ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with: { node-version: "${{ matrix.node }}", cache: npm }
-      - run: npm ci && npm run typecheck && node scripts/migrate.ts && npm test
+      - run: npm ci && npm run typecheck && npm test   # TEST_DATABASE_URL in env; tests migrate
 ```
 
 Make checks **required** via branch protection. Secrets live in `${{ secrets.X }}`, and fork PRs don't
